@@ -26,6 +26,49 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+
+    /* Zero-transition instant lightbox */
+    #cert-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.84);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      cursor: zoom-out;
+    }
+    #cert-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #cert-lightbox .lightbox-slide {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      contain: layout style paint;
+    }
+    #cert-lightbox .lightbox-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    #cert-lightbox .lightbox-slide img {
+      max-width: 100%;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      cursor: default;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-950">
@@ -458,9 +501,9 @@
   </main>
 
   <!-- Project Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-panel" class="w-full max-w-xl rounded-lg bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 shadow-2xl max-h-[90vh] flex flex-col">
-      <div class="flex items-start justify-between gap-4 p-5 border-b border-neutral-200 dark:border-neutral-800">
+      <div id="modal-header" class="flex items-start justify-between gap-4 p-5 border-b border-neutral-200 dark:border-neutral-800">
         <div>
           <span id="modal-badge" class="text-xs text-neutral-500">Project Details</span>
           <h3 id="modal-title" class="mt-0.5 text-lg font-semibold text-neutral-950 dark:text-white"></h3>
@@ -475,14 +518,20 @@
     </div>
   </div>
 
-  <!-- Frameless Certificate Image Lightbox -->
-  <div id="cert-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/80 cursor-zoom-out" role="dialog" aria-modal="true" aria-label="Enlarged certificate preview">
-    <img
-      id="cert-lightbox-img"
-      src=""
-      alt=""
-      class="max-w-full max-h-[88vh] w-auto h-auto object-contain shadow-2xl cursor-default select-none"
-    />
+  <!-- Instant Frameless Certificate Image Lightbox -->
+  <div id="cert-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged certificate preview">
+    <div data-lightbox-slide="key-dec-25" class="lightbox-slide">
+      <img src="./Key Contributors - Dec 25.png" alt="Key Contributor — Data Analysis (Dec 2025)" decoding="sync" />
+    </div>
+    <div data-lightbox-slide="key-feb-26" class="lightbox-slide">
+      <img src="./Key Contributors - Feb 26.png" alt="Key Contributor — Data Analysis (Feb 2026)" decoding="sync" />
+    </div>
+    <div data-lightbox-slide="sql-iiht" class="lightbox-slide">
+      <img src="./Ganesh_Alamanda_SQL_Certificate.png" alt="SQL Beginner to Guru: MySQL Edition — IIHT" decoding="sync" />
+    </div>
+    <div data-lightbox-slide="python-lu" class="lightbox-slide">
+      <img src="./LUPYT0621AC0011.png" alt="Essential Program in Python Programming — LetsUpgrade" decoding="sync" />
+    </div>
   </div>
 
   <script>
@@ -667,14 +716,14 @@
 
     const certificates2x2 = [
       {
-        id: 'key-feb-26',
-        caption: 'Key Contributor — Data Analysis (Feb 2026)',
-        image: './Key Contributors - Feb 26.png'
-      },
-      {
         id: 'key-dec-25',
         caption: 'Key Contributor — Data Analysis (Dec 2025)',
         image: './Key Contributors - Dec 25.png'
+      },
+      {
+        id: 'key-feb-26',
+        caption: 'Key Contributor — Data Analysis (Feb 2026)',
+        image: './Key Contributors - Feb 26.png'
       },
       {
         id: 'sql-iiht',
@@ -688,6 +737,14 @@
       }
     ];
 
+    function decodeAllCertificates() {
+      document.querySelectorAll('#cert-lightbox .lightbox-slide img, #certificates-grid img').forEach(img => {
+        if (img.decode) {
+          img.decode().catch(() => {});
+        }
+      });
+    }
+
     function renderCertificates2x2() {
       const grid = document.getElementById('certificates-grid');
       grid.innerHTML = certificates2x2.map(cert => `
@@ -696,12 +753,14 @@
             type="button"
             data-cert-id="${cert.id}"
             aria-label="Enlarge ${cert.caption}"
-            class="open-cert-card w-full aspect-[16/10] rounded-xl overflow-hidden border-2 border-amber-500/80 dark:border-amber-400/80 bg-neutral-900 shadow-md hover:shadow-xl hover:border-amber-400 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
+            class="open-cert-card w-full aspect-[16/10] rounded-xl overflow-hidden border-2 border-amber-500/80 dark:border-amber-400/80 bg-neutral-900 shadow-md hover:shadow-xl hover:border-amber-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
           >
             <img
               src="${cert.image}"
               alt="${cert.caption}"
-              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              loading="eager"
+              decoding="sync"
+              class="w-full h-full object-cover"
             />
           </button>
           <span class="mt-3 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors">
@@ -904,23 +963,31 @@
       modal.classList.remove('flex');
     }
 
+    const lightboxEl = document.getElementById('cert-lightbox');
+    const lightboxSlides = {};
+    lightboxEl.querySelectorAll('[data-lightbox-slide]').forEach(el => {
+      lightboxSlides[el.getAttribute('data-lightbox-slide')] = el;
+    });
+    let activeLightboxSlide = null;
+
     function openCertLightbox(id) {
-      const item = certificates2x2.find(c => c.id === id);
-      if (!item) return;
-      const lightbox = document.getElementById('cert-lightbox');
-      const img = document.getElementById('cert-lightbox-img');
-      img.src = item.image;
-      img.alt = item.caption;
-      lightbox.classList.remove('hidden');
-      lightbox.classList.add('flex');
+      const slide = lightboxSlides[id];
+      if (!slide) return;
+      if (activeLightboxSlide && activeLightboxSlide !== slide) {
+        activeLightboxSlide.classList.remove('is-active');
+      }
+      activeLightboxSlide = slide;
+      slide.classList.add('is-active');
+      lightboxEl.classList.add('is-open');
     }
 
     function closeCertLightbox() {
-      const lightbox = document.getElementById('cert-lightbox');
-      const img = document.getElementById('cert-lightbox-img');
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
-      img.src = '';
+      if (!lightboxEl.classList.contains('is-open')) return;
+      lightboxEl.classList.remove('is-open');
+      if (activeLightboxSlide) {
+        activeLightboxSlide.classList.remove('is-active');
+        activeLightboxSlide = null;
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -928,6 +995,7 @@
       renderProjects();
       renderSkills();
       renderCertificates2x2();
+      decodeAllCertificates();
       updateOutreachMessage();
 
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
@@ -942,6 +1010,13 @@
         if (btn) openProjectModal(btn.getAttribute('data-project-id'));
       });
 
+      document.getElementById('certificates-grid').addEventListener('pointerdown', e => {
+        const card = e.target.closest('.open-cert-card');
+        if (!card) return;
+        e.preventDefault();
+        openCertLightbox(card.getAttribute('data-cert-id'));
+      }, { passive: false });
+
       document.getElementById('certificates-grid').addEventListener('click', e => {
         const card = e.target.closest('.open-cert-card');
         if (card) openCertLightbox(card.getAttribute('data-cert-id'));
@@ -952,8 +1027,8 @@
         if (e.target.id === 'project-modal') closeProjectModal();
       });
 
-      document.getElementById('cert-lightbox').addEventListener('click', e => {
-        if (e.target.id === 'cert-lightbox') closeCertLightbox();
+      lightboxEl.addEventListener('pointerdown', e => {
+        if (e.target.tagName !== 'IMG') closeCertLightbox();
       });
 
       document.addEventListener('keydown', e => {
