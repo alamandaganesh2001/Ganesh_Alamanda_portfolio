@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alamanda Ganesh — Data Analytics Engineer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    html, body {
+      overflow-x: hidden;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-950">
+
+  <!-- Minimal Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-3.5 py-2 rounded bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-medium shadow-md">
+    <span id="toast-message">Copied</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-neutral-950/95 backdrop-blur border-b border-neutral-200 dark:border-neutral-800">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#overview" class="text-sm font-semibold tracking-tight text-neutral-900 dark:text-white">
+        Alamanda Ganesh
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+        <a href="#experience" class="hover:text-neutral-950 dark:hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-neutral-950 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-neutral-950 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#education" class="hover:text-neutral-950 dark:hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="hover:text-neutral-950 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="./Ganesh_Alamanda_Resume.pdf" download="Ganesh_Alamanda_Resume.pdf" class="download-resume-btn px-3 py-1.5 rounded bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-medium hover:opacity-85 transition-opacity">
+          Resume (PDF)
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden px-2.5 py-1.5 rounded border border-neutral-300 dark:border-neutral-700 text-xs font-medium">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-5 py-3 space-y-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+      <a href="#experience" class="mobile-nav-link block py-1">Experience</a>
+      <a href="#projects" class="mobile-nav-link block py-1">Projects</a>
+      <a href="#skills" class="mobile-nav-link block py-1">Technical Skills</a>
+      <a href="#education" class="mobile-nav-link block py-1">Education & Awards</a>
+      <a href="#contact" class="mobile-nav-link block py-1">Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 sm:px-8">
+
+    <!-- Overview / Header Section -->
+    <section id="overview" class="py-12 sm:py-16 border-b border-neutral-200 dark:border-neutral-800">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <!-- Availability & Location Status -->
+          <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              Available to Join Immediately
+            </span>
+            <span class="px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 font-medium">
+              Open to Relocate
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+              Alamanda Ganesh
+            </h1>
+            <p class="mt-1 text-base sm:text-lg font-normal text-neutral-600 dark:text-neutral-400">
+              Data Analytics Engineer • ~2 Years Experience
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
+            Data Analytics Engineer experienced in building automated ETL pipelines, AWS S3 & Databricks (PySpark, Delta Lake) lakehouse workflows, and executive BI dashboards. Proficient in <strong class="font-semibold">SQL, Python (Pandas), Alteryx, Power BI, Tableau,</strong> and <strong class="font-semibold">Looker Studio</strong> across operational and CFO unit-economics reporting.
+          </p>
+
+          <!-- Direct Contact & Resume Actions: Logo + Label Format -->
+          <div class="pt-1 flex flex-wrap items-center gap-2.5 text-xs">
+            <a href="./Ganesh_Alamanda_Resume.pdf" download="Ganesh_Alamanda_Resume.pdf" class="download-resume-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 font-medium hover:opacity-85 transition-opacity">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <!-- Mail Logo : Mail ID -->
+            <div class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/70">
+              <span class="w-6 h-6 rounded-full border border-[#EA4335] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#EA4335]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <a href="mailto:alamandaganesh2001@gmail.com" class="font-medium text-neutral-800 dark:text-neutral-200 hover:underline">
+                alamandaganesh2001@gmail.com
+              </a>
+              <button id="copy-email-hero" type="button" title="Copy email" class="text-neutral-500 hover:text-neutral-900 dark:hover:text-white ml-0.5 font-medium">
+                (Copy)
+              </button>
+            </div>
+
+            <!-- Contact Logo : Contact No -->
+            <a href="tel:+917036179389" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/70 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors">
+              <span class="w-6 h-6 rounded-full border border-[#16A34A] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <span class="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">+91 7036179389</span>
+            </a>
+
+            <!-- LinkedIn Logo : LinkedIn -->
+            <a href="https://www.linkedin.com/in/ganesh-alamanda-505282194" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/70 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors">
+              <span class="w-6 h-6 rounded-full border border-[#0A66C2] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#0A66C2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+              </span>
+              <span class="font-medium text-neutral-800 dark:text-neutral-200">LinkedIn ↗</span>
+            </a>
+
+            <!-- GitHub Logo : GitHub -->
+            <a href="https://github.com/alamandaganesh2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/70 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors">
+              <span class="w-6 h-6 rounded-full border border-[#65A30D] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#65A30D]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+                </svg>
+              </span>
+              <span class="font-medium text-neutral-800 dark:text-neutral-200">GitHub ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Portrait -->
+        <div class="shrink-0">
+          <div class="w-32 sm:w-36 aspect-[4/5] rounded overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
+            <img
+              src="./MY PIC.jpeg"
+              alt="Alamanda Ganesh"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full items-center justify-center text-lg font-semibold text-neutral-500">AG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Summary Table -->
+      <div class="mt-10 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <div class="text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">85%</div>
+            <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Prep time cut (15 hrs/wk saved)</div>
+          </div>
+          <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <div class="text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">+45%</div>
+            <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Processing speed via validation</div>
+          </div>
+          <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <div class="text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">-35%</div>
+            <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Databricks runtime (500K+ rows/day)</div>
+          </div>
+          <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <div class="text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">+25%</div>
+            <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Stakeholder engagement lift</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <div class="text-2xl font-normal tabular-nums text-neutral-950 dark:text-white">-18%</div>
+            <div class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Ticket escalations via MySQL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience (With Pro-Vigil Inc & Give India Logos) -->
+    <section id="experience" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+      <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white mb-6">
+        Work Experience
+      </h2>
+      <div id="experience-list" class="space-y-8">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+      <div class="mb-6">
+        <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white">
+          Key Projects
+        </h2>
+      </div>
+
+      <div id="projects-grid" class="divide-y divide-neutral-200 dark:divide-neutral-800 border-t border-b border-neutral-200 dark:border-neutral-800">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Technical Skills (Includes Stakeholder Management + Colorful Skill Icons) -->
+    <section id="skills" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+      <div class="mb-6">
+        <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white">
+          Technical Skills
+        </h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Education & Awards (No Logos in Awards Section) -->
+    <section id="education" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Education -->
+        <div>
+          <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white mb-4">
+            Education
+          </h2>
+          <div class="divide-y divide-neutral-200 dark:divide-neutral-800 border-t border-b border-neutral-200 dark:border-neutral-800">
+            <div class="py-3.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">NIT Agartala</h3>
+                <span class="text-xs text-neutral-500">2018 – 2022</span>
+              </div>
+              <div class="mt-0.5 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
+                <span>B.Tech, Production Engineering</span>
+                <span class="font-medium text-neutral-900 dark:text-neutral-200">CGPA: 8.02/10</span>
+              </div>
+            </div>
+
+            <div class="py-3.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">Sri Chaitanya Junior College, Visakhapatnam</h3>
+                <span class="text-xs text-neutral-500">2016 – 2018</span>
+              </div>
+              <div class="mt-0.5 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
+                <span>Class XII (MPC)</span>
+                <span class="font-medium text-neutral-900 dark:text-neutral-200">Percentage: 98.1%</span>
+              </div>
+            </div>
+
+            <div class="py-3.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">ABS Public School, Visakhapatnam</h3>
+                <span class="text-xs text-neutral-500">2015 – 2016</span>
+              </div>
+              <div class="mt-0.5 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
+                <span>Class X</span>
+                <span class="font-medium text-neutral-900 dark:text-neutral-200">CGPA: 9.7/10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards & Certifications (Clean Text Only, No Logos) -->
+        <div>
+          <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white mb-4">
+            Awards & Certifications
+          </h2>
+          <div class="divide-y divide-neutral-200 dark:divide-neutral-800 border-t border-b border-neutral-200 dark:border-neutral-800">
+            <div class="py-3.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">Key Contributor, Data Analysis</h3>
+                <span class="text-xs text-neutral-500 shrink-0">Dec 2025, Feb 2026</span>
+              </div>
+              <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Pro-Vigil Inc — Recognized twice for data analysis and pipeline impact.</p>
+            </div>
+
+            <div class="py-3.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">1st Place, Give Premier League</h3>
+                <span class="text-xs text-neutral-500 shrink-0">2024</span>
+              </div>
+              <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Give India — Winner of the company-wide cross-departmental competition.</p>
+            </div>
+
+            <div class="py-3.5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-neutral-900 dark:text-neutral-200">SQL Complete Beginner to Master</span>
+                <span class="text-neutral-500">IIHT</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-neutral-900 dark:text-neutral-200">Essentials of Python Programming</span>
+                <span class="text-neutral-500">LetsUpgrade</span>
+              </div>
+              <div class="pt-1 flex items-center justify-between text-neutral-500">
+                <span>Languages</span>
+                <span>English, Hindi, Telugu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Quick Recruiter Message Builder -->
+    <section id="contact" class="py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Column: Direct Contact Cards -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-neutral-500">Get In Touch</span>
+            <h2 class="mt-1 text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+              Let’s Connect
+            </h2>
+            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Available for Data Analytics Engineer, Data Engineer, and Data Analyst opportunities (immediate joiner, open to relocate). Reach out directly or generate a tailored outreach note on the right.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Email Row -->
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/60">
+              <a href="mailto:alamandaganesh2001@gmail.com" class="flex items-center gap-2.5 min-w-0 hover:underline">
+                <span class="w-7 h-7 rounded-full border border-[#EA4335]/80 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-[#EA4335]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </span>
+                <span class="text-xs sm:text-sm font-medium truncate">alamandaganesh2001@gmail.com</span>
+              </a>
+              <button type="button" data-copy="alamandaganesh2001@gmail.com" class="copy-btn px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-medium transition-colors shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <!-- Phone Row -->
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/60">
+              <a href="tel:+917036179389" class="flex items-center gap-2.5 min-w-0 hover:underline">
+                <span class="w-7 h-7 rounded-full border border-[#16A34A]/80 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <span class="text-xs sm:text-sm font-medium tabular-nums">+91 7036179389</span>
+              </a>
+              <button type="button" data-copy="+91 7036179389" class="copy-btn px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-medium transition-colors shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <!-- Location & Availability Row -->
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/60">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full border border-amber-500/80 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <span class="text-xs sm:text-sm font-medium truncate">Open to Relocate</span>
+              </div>
+              <span class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">Immediate Joiner</span>
+            </div>
+
+            <!-- LinkedIn & GitHub Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <a href="https://www.linkedin.com/in/ganesh-alamanda-505282194" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded bg-[#0A66C2] hover:bg-[#0958A8] text-white font-medium text-xs transition-colors">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                  </svg>
+                  <span>Connect on LinkedIn</span>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://github.com/alamandaganesh2001" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-white font-medium text-xs transition-colors">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#65A30D] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+                  </svg>
+                  <span>GitHub Profile</span>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Enlarged Quick Recruiter Message Builder -->
+        <div class="lg:col-span-7 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50 p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="text-base font-semibold text-neutral-950 dark:text-white">Quick Recruiter Message Builder</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="recruiter-name" class="block text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">Your Name</label>
+              <input id="recruiter-name" type="text" placeholder="e.g. Priya" class="w-full px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-xs sm:text-sm focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300" />
+            </div>
+            <div>
+              <label for="recruiter-company" class="block text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">Company</label>
+              <input id="recruiter-company" type="text" placeholder="e.g. Acme Analytics" class="w-full px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-xs sm:text-sm focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300" />
+            </div>
+            <div>
+              <label for="target-role" class="block text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">Target Role</label>
+              <select id="target-role" class="w-full px-3 py-2 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-xs sm:text-sm focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300">
+                <option value="Data Analytics Engineer">Data Analytics Engineer</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="BI Developer">BI Developer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <label for="outreach-preview" class="block text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">Generated Message</label>
+            <textarea id="outreach-preview" rows="7" readonly class="w-full flex-1 min-h-[168px] p-3.5 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed focus:outline-none resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+            <a id="send-outreach-email" href="mailto:alamandaganesh2001@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-100 text-xs font-medium transition-colors">
+              <svg class="w-3.5 h-3.5 text-[#EA4335]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span>Open in Email App</span>
+            </a>
+            <button id="copy-outreach-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 text-xs font-medium hover:opacity-85 transition-opacity">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy Message</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-12 pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
+        <span>Alamanda Ganesh — Data Analytics Engineer</span>
+        <span>Open to Relocate • Immediate Joiner</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-xl rounded bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 shadow-xl max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 p-5 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <span id="modal-badge" class="text-xs text-neutral-500">Project Details</span>
+          <h3 id="modal-title" class="mt-0.5 text-lg font-semibold text-neutral-950 dark:text-white"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-xs font-medium hover:bg-neutral-100 dark:hover:bg-neutral-900">
+          Close
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-5 overflow-y-auto text-sm text-neutral-700 dark:text-neutral-300">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const companyLogos = {
+      provigil: `
+        <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 shadow-xs border border-neutral-200 dark:border-neutral-800 bg-[#0B5B8A]" title="Pro-Vigil Inc">
+          <img
+            src="./pro_vigil_inc__logo.jpg"
+            alt="Pro-Vigil Inc"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="w-full h-full items-center justify-center bg-gradient-to-b from-[#0E6BA8] to-[#084C75] text-white">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+              <path d="M5 9h14v5c0 4.5-7 7.5-7 7.5S5 18.5 5 14V9z"/>
+              <circle cx="12" cy="14" r="2.2"/>
+              <circle cx="15.5" cy="11.2" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+      `,
+      giveindia: `
+        <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 shadow-xs border border-neutral-200 dark:border-neutral-800 bg-[#EB4444]" title="Give India">
+          <img
+            src="./giveindia_logo.jpg"
+            alt="Give India"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="w-full h-full items-center justify-center bg-[#EB4444] text-white font-bold text-sm tracking-tight">
+            give
+          </div>
+        </div>
+      `
+    };
+
+    const skillIcons = {
+      'SQL': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0284C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
+      'Python': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2c-3 0-5 1.5-5 4v2h5v1H6c-2.5 0-4 1.5-4 4.5S3.5 18 6 18h2v-2.5C8 13.5 9.5 12 11.5 12h4c1.5 0 2.5-1 2.5-2.5V6c0-2.5-2-4-6-4z" fill="#3776AB"/><circle cx="9.5" cy="5.5" r="0.9" fill="#FFFFFF"/><path d="M12 22c3 0 5-1.5 5-4v-2h-5v-1h6c2.5 0 4-1.5 4-4.5S20.5 6 18 6h-2v2.5c0 2-1.5 3.5-3.5 3.5h-4C7 12 6 13 6 14.5V18c0 2.5 2 4 6 4z" fill="#FFD43B"/><circle cx="14.5" cy="18.5" r="0.9" fill="#FFFFFF"/></svg>',
+      'Pandas': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="2.5" height="18" fill="#150458"/><rect x="8.5" y="7" width="2.5" height="6" fill="#150458"/><rect x="8.5" y="15" width="2.5" height="6" fill="#E70488"/><rect x="13" y="3" width="2.5" height="6" fill="#FFCA00"/><rect x="13" y="11" width="2.5" height="10" fill="#150458"/><rect x="17.5" y="3" width="2.5" height="18" fill="#150458"/></svg>',
+      'PySpark': '<svg class="w-3.5 h-3.5 shrink-0 text-[#E25A1C]" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      'DAX': '<svg class="w-3.5 h-3.5 shrink-0 text-[#D97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 4H6l6 8-6 8h12"/></svg>',
+      'Stored Procedures': '<svg class="w-3.5 h-3.5 shrink-0 text-[#6366F1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      'Databricks': '<svg class="w-3.5 h-3.5 shrink-0 text-[#FF3621]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>',
+      'Apache Spark': '<svg class="w-3.5 h-3.5 shrink-0 text-[#E25A1C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
+      'Delta Lake': '<svg class="w-3.5 h-3.5 shrink-0 text-[#00ADD8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 22 20 2 20 12 3"/></svg>',
+      'Apache Airflow': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 12c-3-4-7-4-9-1 3 3 7 3 9 1z" fill="#017CEE"/><path d="M12 12c4-3 4-7 1-9-3 3-3 7-1 9z" fill="#00C7B7"/><path d="M12 12c3 4 7 4 9 1-3-3-7-3-9-1z" fill="#E43921"/><path d="M12 12c-4 3-4 7-1 9 3-3 3-7 1-9z" fill="#FF9900"/></svg>',
+      'Alteryx': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0078C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><path d="M9 6h3l3 4.5M9 18h3l3-4.5"/></svg>',
+      'ETL/ELT Pipelines': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="5" height="10" rx="1"/><rect x="10" y="7" width="4" height="10" rx="1"/><rect x="17" y="7" width="5" height="10" rx="1"/><path d="M7 12h3M14 12h3"/></svg>',
+      'Medallion Architecture': '<svg class="w-3.5 h-3.5 shrink-0 text-[#EAB308]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5"/></svg>',
+      'GenAI Workflow Automation': '<svg class="w-3.5 h-3.5 shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/></svg>',
+      'JDBC': '<svg class="w-3.5 h-3.5 shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      'API Integration': '<svg class="w-3.5 h-3.5 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><circle cx="7" cy="12" r="2.5" fill="currentColor"/><circle cx="17" cy="12" r="2.5" fill="currentColor"/></svg>',
+      'AWS S3': '<svg class="w-3.5 h-3.5 shrink-0 text-[#FF9900]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+      'MySQL': '<svg class="w-3.5 h-3.5 shrink-0 text-[#00758F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" stroke="#F29111"/></svg>',
+      'PostgreSQL': '<svg class="w-3.5 h-3.5 shrink-0 text-[#336791]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M12 12v10"/></svg>',
+      'Data Lake': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0EA5E9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+      'Data Warehousing': '<svg class="w-3.5 h-3.5 shrink-0 text-[#4F46E5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+      'Data Modeling': '<svg class="w-3.5 h-3.5 shrink-0 text-[#7C3AED]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg>',
+      'Power BI': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="3.5" height="8" rx="0.6" fill="#E6AD10"/><rect x="10.25" y="8" width="3.5" height="12" rx="0.6" fill="#F2C811"/><rect x="16.5" y="4" width="3.5" height="16" rx="0.6" fill="#F6D751"/></svg>',
+      'Tableau': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v6M9 5h6" stroke="#E97627"/><path d="M12 16v6M9 19h6" stroke="#E97627"/><path d="M2 12h6M5 9v6" stroke="#1F77B4"/><path d="M16 12h6M19 9v6" stroke="#2CA02C"/><path d="M12 9v6M9 12h6" stroke="#D62728"/></svg>',
+      'Looker Studio': '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7" stroke="#4285F4"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#34A853"/><path d="M8 12v-2" stroke="#FBBC05"/><path d="M11 12V8" stroke="#EA4335"/><path d="M14 12v-3" stroke="#4285F4"/></svg>',
+      'QBR Reporting': '<svg class="w-3.5 h-3.5 shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 3 2 4-4"/></svg>',
+      'Data Storytelling': '<svg class="w-3.5 h-3.5 shrink-0 text-[#EC4899]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+      'KPI Dashboards': '<svg class="w-3.5 h-3.5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+      'Data Governance': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0284C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      'Data Quality Assurance': '<svg class="w-3.5 h-3.5 shrink-0 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      'Data Validation': '<svg class="w-3.5 h-3.5 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+      'Anomaly Detection': '<svg class="w-3.5 h-3.5 shrink-0 text-[#EF4444]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>',
+      'SOPs': '<svg class="w-3.5 h-3.5 shrink-0 text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+      'Exploratory Data Analysis (EDA)': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0EA5E9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      'Root Cause Analysis': '<svg class="w-3.5 h-3.5 shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="8"/></svg>',
+      'Statistical Analysis': '<svg class="w-3.5 h-3.5 shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19c3 0 4-13 9-13s6 13 9 13"/></svg>',
+      'Stakeholder Management': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      'Advanced Excel (Pivot Tables, XLOOKUP, INDEX MATCH)': '<svg class="w-3.5 h-3.5 shrink-0 text-[#1D6F42]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>',
+      'Google Sheets': '<svg class="w-3.5 h-3.5 shrink-0 text-[#0F9D58]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/><line x1="12" y1="6" x2="12" y2="18"/></svg>',
+      'Salesforce': '<svg class="w-3.5 h-3.5 shrink-0 text-[#00A1E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 18H7a5 5 0 0 1-.5-9.97A6.5 6.5 0 0 1 19 9.5a4.5 4.5 0 0 1-1.5 8.5Z"/></svg>',
+      'Zendesk': '<svg class="w-3.5 h-3.5 shrink-0 text-[#03363D] dark:text-[#78A300]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      'Version Control': '<svg class="w-3.5 h-3.5 shrink-0 text-[#F05032]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v9a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/></svg>'
+    };
+
+    const defaultSkillIcon = '<svg class="w-3.5 h-3.5 shrink-0 text-[#0284C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>';
+
+    const skillGroups = [
+      {
+        title: 'Languages & Querying',
+        items: ['SQL', 'Python', 'Pandas', 'PySpark', 'DAX', 'Stored Procedures']
+      },
+      {
+        title: 'Data Engineering & Lakehouse',
+        items: ['Databricks', 'Apache Spark', 'Delta Lake', 'Apache Airflow', 'Alteryx', 'ETL/ELT Pipelines', 'Medallion Architecture', 'GenAI Workflow Automation', 'JDBC', 'API Integration']
+      },
+      {
+        title: 'Databases & Storage',
+        items: ['AWS S3', 'MySQL', 'PostgreSQL', 'Data Lake', 'Data Warehousing', 'Data Modeling']
+      },
+      {
+        title: 'BI & Visualization',
+        items: ['Power BI', 'Tableau', 'Looker Studio', 'QBR Reporting', 'Data Storytelling', 'KPI Dashboards']
+      },
+      {
+        title: 'Data Governance & Quality',
+        items: ['Data Governance', 'Data Quality Assurance', 'Data Validation', 'Anomaly Detection', 'SOPs']
+      },
+      {
+        title: 'Analytics & Operations Tools',
+        items: ['Exploratory Data Analysis (EDA)', 'Root Cause Analysis', 'Statistical Analysis', 'Stakeholder Management', 'Advanced Excel (Pivot Tables, XLOOKUP, INDEX MATCH)', 'Google Sheets', 'Salesforce', 'Zendesk', 'Version Control']
+      }
+    ];
+
+    const experiences = [
+      {
+        logoKey: 'provigil',
+        company: 'Virtual Guard Services Private Limited (Pro-Vigil Inc)',
+        location: 'Visakhapatnam',
+        role: 'Data Analyst',
+        period: 'Sep 2025 – Present',
+        recognition: 'Key Contributor, Data Analysis (Dec 2025, Feb 2026)',
+        bullets: [
+          'Developed Databricks (PySpark, Delta Lake) pipelines from AWS S3 to SQL across Bronze, Silver, and Gold layers, with partitioning on 500K+ daily rows, cutting job runtime by 35%.',
+          'Automated ETL and reporting with Python (Pandas) and Alteryx, saving 15 hours per week (85% reduction in prep time) and eliminating manual errors.',
+          'Built anomaly checks and validation rules that flag 30+ data issues weekly, boosting processing speed by 45%.',
+          'Consolidated 6 data sources (MySQL, spreadsheets, APIs) into Power BI dashboards used by 25+ people daily, and built a CFO unit-economics dashboard covering 50+ US states.',
+          'Reduced ticket escalations by 18% through MySQL analysis, and improved operational performance by 13% via SOPs and KPI dashboards across 4,000+ sites.'
+        ]
+      },
+      {
+        logoKey: 'giveindia',
+        company: 'Give India',
+        location: 'Bengaluru',
+        role: 'Data Analyst',
+        period: 'Oct 2023 – Feb 2024',
+        recognition: '1st Place, Give Premier League',
+        bullets: [
+          'Queried MySQL data to trace anomalies to root causes, recommending fixes that improved efficiency by 15%.',
+          'Built Power BI dashboards and Canva visual reports for technical and non-technical users, lifting engagement by 25%.',
+          'Implemented data quality checks (standardized KPIs, validation, anomaly detection) and partnered on engagement strategies, supporting a 10% rise in user acquisition.'
+        ]
+      }
+    ];
+
+    const projects = [
+      {
+        id: 'mobile-units-economics',
+        title: 'Mobile Units Economics Dashboard',
+        domain: 'Executive BI & Financial Analytics',
+        stack: ['Power BI', 'MySQL', 'Google Sheets', 'DAX'],
+        summary: 'Built and maintained an executive profitability dashboard for the CFO to track unit economics, costs, revenue, and profit across Mobile and Solar units.',
+        highlights: [
+          'Built and maintained an executive profitability dashboard for the CFO to track unit economics, costs, revenue, and profit across Mobile and Solar units.',
+          'Created multi-year cohort and asset-type views comparing initial and subsequent costs, unit profitability, and fleet availability across purchase years.',
+          'Added lifecycle and deployment views covering asset age, installation history, recurring revenue, and regional splits with multi-dimensional filters for executive analysis.'
+        ],
+        architecture: 'Multi-Source Fleet, Cost & Revenue Data → Cohort & Lifecycle Modeling → Power BI CFO Profitability Dashboard'
+      },
+      {
+        id: 'monitoring-overview',
+        title: 'Monitoring Overview Analytics Dashboard',
+        domain: 'Operations BI & KPI Reporting',
+        stack: ['Power BI', 'MySQL', 'Google Sheets'],
+        summary: 'Centralized incident and crime-prevention reporting across customers, sites, and regions in a single interactive Power BI dashboard, standardizing arrest, intervention, and deterred categories.',
+        highlights: [
+          'Centralized incident and crime-prevention reporting across customers, sites, and regions in a single interactive Power BI dashboard, standardizing arrest, intervention, and deterred categories.',
+          'Tracked KPIs including S3 volume, AI%, L1, L2, and L3 counts, escalation rates, and conversion rate, with trend views, team-lead tables, and filters for management review.'
+        ],
+        architecture: 'MySQL + Google Sheets → Standardized Incident & KPI Modeling → Power BI Interactive Management Dashboard'
+      },
+      {
+        id: 'zendesk-sla',
+        title: 'Zendesk Ticket and SLA Performance Dashboard',
+        domain: 'Support Operations & SLA Analytics',
+        stack: ['Zendesk', 'MySQL', 'Power BI'],
+        summary: 'SLA scorecards and ticket status/timestamp analytics for first response time, resolution time, breach rate, backlog, queue aging, reopened cases, and agent workload.',
+        highlights: [
+          'Built SLA scorecards for first response time, resolution time, breach rate, and backlog.',
+          'Analyzed ticket statuses and timestamps to track created and resolved tickets, queue aging, reopened cases, and agent workload, helping teams prioritize.'
+        ],
+        architecture: 'Zendesk → MySQL Ticket Status & Timestamp Analysis → Power BI SLA & Workload Dashboard'
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Copy unavailable');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function triggerResumeDownload(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      const href = link.getAttribute('href') || './Ganesh_Alamanda_Resume.pdf';
+      const filename = link.getAttribute('download') || 'Ganesh_Alamanda_Resume.pdf';
+      fetch(href)
+        .then(res => {
+          if (!res.ok) throw new Error('Not found');
+          return res.blob();
+        })
+        .then(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`Downloading ${filename}`);
+        })
+        .catch(() => {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Downloading ${filename}`);
+        });
+    }
+
+    function updateOutreachMessage() {
+      const name = document.getElementById('recruiter-name').value.trim() || 'there';
+      const company = document.getElementById('recruiter-company').value.trim() || 'our team';
+      const role = document.getElementById('target-role').value;
+      const msg = `Hi Ganesh,\n\nI’m ${name} from ${company}. We reviewed your experience across Python/Pandas ETL pipelines, AWS S3, MySQL, Databricks (PySpark), Delta Lake, Alteryx, and Power BI/Tableau/Looker Studio dashboards, and would love to discuss a ${role} opportunity with you. Are you available for a quick intro call this week?`;
+      document.getElementById('outreach-preview').value = msg;
+      const mailLink = document.getElementById('send-outreach-email');
+      if (mailLink) {
+        const subject = encodeURIComponent(`${role} Opportunity — ${company}`);
+        const body = encodeURIComponent(msg);
+        mailLink.href = `mailto:alamandaganesh2001@gmail.com?subject=${subject}&body=${body}`;
+      }
+    }
+
+    function renderExperience() {
+      const list = document.getElementById('experience-list');
+      list.innerHTML = experiences.map(exp => `
+        <article class="space-y-3">
+          <div class="flex items-start gap-3.5">
+            ${companyLogos[exp.logoKey] || ''}
+            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <h3 class="text-base font-semibold text-neutral-950 dark:text-white">${exp.role} — ${exp.company}</h3>
+                <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  <span>${exp.location}</span>
+                  <span class="mx-1.5">•</span>
+                  <span class="text-neutral-700 dark:text-neutral-300">${exp.recognition}</span>
+                </div>
+              </div>
+              <span class="text-xs text-neutral-500 dark:text-neutral-400 shrink-0">${exp.period}</span>
+            </div>
+          </div>
+          <ul class="space-y-2 sm:pl-14">
+            ${exp.bullets.map(text => `
+              <li class="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
+                <span class="text-neutral-400 select-none">•</span>
+                <span>${text}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = projects.map(p => `
+        <article class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+              <span>${p.domain}</span>
+              <span>•</span>
+              <span>${p.stack.join(', ')}</span>
+            </div>
+            <h3 class="text-base font-semibold text-neutral-950 dark:text-white">
+              ${p.title}
+            </h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">${p.summary}</p>
+          </div>
+          <div class="shrink-0">
+            <button type="button" data-project-id="${p.id}" class="open-project-btn px-3.5 py-2 rounded border border-neutral-300 dark:border-neutral-700 text-xs font-medium hover:bg-neutral-900 hover:text-white dark:hover:bg-neutral-100 dark:hover:text-neutral-950 transition-colors">
+              View Details
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = skillGroups.map(g => `
+        <div class="p-4 rounded border border-neutral-200 dark:border-neutral-800 space-y-2.5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">${g.title}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${g.items.map(item => {
+              const icon = skillIcons[item] || defaultSkillIcon;
+              return `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200">
+                  ${icon}
+                  <span>${item}</span>
+                </span>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-badge').textContent = p.domain;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-body').innerHTML = `
+        <p class="leading-relaxed">${p.summary}</p>
+        <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-neutral-500 mb-1">Data Flow Architecture</div>
+          <div class="text-xs text-neutral-900 dark:text-neutral-100">${p.architecture}</div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Key Deliverables</h4>
+          <ul class="space-y-2">
+            ${p.highlights.map(h => `
+              <li class="flex items-start gap-2.5 leading-relaxed">
+                <span class="text-neutral-400 select-none">•</span>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${p.stack.map(s => `<span class="px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-xs">${s}</span>`).join('')}
+        </div>
+      `;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExperience();
+      renderProjects();
+      renderSkills();
+      updateOutreachMessage();
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      document.getElementById('projects-grid').addEventListener('click', e => {
+        const btn = e.target.closest('.open-project-btn');
+        if (btn) openProjectModal(btn.getAttribute('data-project-id'));
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', e => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      document.querySelectorAll('.download-resume-btn').forEach(el => {
+        el.addEventListener('click', triggerResumeDownload);
+      });
+
+      document.getElementById('copy-email-hero').addEventListener('click', () => {
+        copyText('alamandaganesh2001@gmail.com', 'Email copied');
+      });
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), 'Copied'));
+      });
+
+      // Outreach builder listeners
+      ['recruiter-name', 'recruiter-company', 'target-role'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateOutreachMessage);
+        document.getElementById(id).addEventListener('change', updateOutreachMessage);
+      });
+      document.getElementById('copy-outreach-btn').addEventListener('click', () => {
+        copyText(document.getElementById('outreach-preview').value, 'Outreach message copied!');
+      });
+    });
+  </script>
+</body>
+</html>
