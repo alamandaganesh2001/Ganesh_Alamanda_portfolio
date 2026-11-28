@@ -27,25 +27,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Zero-transition instant lightbox */
+    /* Fast GPU transition for lightbox */
     #cert-lightbox {
       position: fixed;
       inset: 0;
       z-index: 50;
       background: rgba(0, 0, 0, 0.84);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      cursor: zoom-out;
-    }
-    #cert-lightbox.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    #cert-lightbox .lightbox-slide {
-      position: fixed;
-      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -53,21 +40,29 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      contain: layout style paint;
+      transition: opacity 120ms ease-out, visibility 0s linear 120ms;
+      cursor: zoom-out;
     }
-    #cert-lightbox .lightbox-slide.is-active {
+    #cert-lightbox.is-open {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
+      transition: opacity 120ms ease-out, visibility 0s linear 0s;
     }
-    #cert-lightbox .lightbox-slide img {
+    #cert-lightbox img {
       max-width: 100%;
       max-height: 88vh;
       width: auto;
       height: auto;
       object-fit: contain;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      transform: scale(0.97);
+      transition: transform 120ms ease-out;
       cursor: default;
       user-select: none;
+    }
+    #cert-lightbox.is-open img {
+      transform: scale(1);
     }
   </style>
 </head>
@@ -280,11 +275,11 @@
     </section>
 
     <!-- Education -->
-    <section id="education" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+    <section id="education" class="pt-12 sm:pt-14 pb-8 border-b border-neutral-200 dark:border-neutral-800">
       <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white mb-4">
         Education
       </h2>
-      <div class="divide-y divide-neutral-200 dark:divide-neutral-800 border-t border-b border-neutral-200 dark:border-neutral-800">
+      <div class="divide-y divide-neutral-200 dark:divide-neutral-800 border-t border-neutral-200 dark:border-neutral-800">
         <div class="py-3.5 flex items-start gap-3">
           <img
             src="./NITA_logo.jpg"
@@ -345,7 +340,7 @@
     </section>
 
     <!-- Awards & Certificates (2x2 Grid Layout) -->
-    <section id="awards-certificates" class="py-12 sm:py-14 border-b border-neutral-200 dark:border-neutral-800">
+    <section id="awards-certificates" class="pt-8 pb-12 sm:pb-14 border-b border-neutral-200 dark:border-neutral-800">
       <div class="mb-6">
         <h2 class="text-xl font-medium tracking-tight text-neutral-950 dark:text-white">
           Awards & Certificates
@@ -518,20 +513,9 @@
     </div>
   </div>
 
-  <!-- Instant Frameless Certificate Image Lightbox -->
+  <!-- Frameless Certificate Image Lightbox -->
   <div id="cert-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged certificate preview">
-    <div data-lightbox-slide="key-dec-25" class="lightbox-slide">
-      <img src="./Key Contributors - Dec 25.png" alt="Key Contributor — Data Analysis (Dec 2025)" decoding="sync" />
-    </div>
-    <div data-lightbox-slide="key-feb-26" class="lightbox-slide">
-      <img src="./Key Contributors - Feb 26.png" alt="Key Contributor — Data Analysis (Feb 2026)" decoding="sync" />
-    </div>
-    <div data-lightbox-slide="sql-iiht" class="lightbox-slide">
-      <img src="./Ganesh_Alamanda_SQL_Certificate.png" alt="SQL Beginner to Guru: MySQL Edition — IIHT" decoding="sync" />
-    </div>
-    <div data-lightbox-slide="python-lu" class="lightbox-slide">
-      <img src="./LUPYT0621AC0011.png" alt="Essential Program in Python Programming — LetsUpgrade" decoding="sync" />
-    </div>
+    <img id="cert-lightbox-img" src="" alt="" decoding="async" />
   </div>
 
   <script>
@@ -718,32 +702,24 @@
       {
         id: 'key-dec-25',
         caption: 'Key Contributor — Data Analysis (Dec 2025)',
-        image: './Key Contributors - Dec 25.png'
+        image: './Key Contributors - Dec 25.jpg'
       },
       {
         id: 'key-feb-26',
         caption: 'Key Contributor — Data Analysis (Feb 2026)',
-        image: './Key Contributors - Feb 26.png'
+        image: './Key Contributors - Feb 26.jpg'
       },
       {
         id: 'sql-iiht',
         caption: 'SQL Beginner to Guru: MySQL Edition — IIHT',
-        image: './Ganesh_Alamanda_SQL_Certificate.png'
+        image: './Ganesh_Alamanda_SQL_Certificate.jpg'
       },
       {
         id: 'python-lu',
         caption: 'Essential Program in Python Programming — LetsUpgrade',
-        image: './LUPYT0621AC0011.png'
+        image: './LUPYT0621AC0011.jpg'
       }
     ];
-
-    function decodeAllCertificates() {
-      document.querySelectorAll('#cert-lightbox .lightbox-slide img, #certificates-grid img').forEach(img => {
-        if (img.decode) {
-          img.decode().catch(() => {});
-        }
-      });
-    }
 
     function renderCertificates2x2() {
       const grid = document.getElementById('certificates-grid');
@@ -753,13 +729,13 @@
             type="button"
             data-cert-id="${cert.id}"
             aria-label="Enlarge ${cert.caption}"
-            class="open-cert-card w-full aspect-[16/10] rounded-xl overflow-hidden border-2 border-amber-500/80 dark:border-amber-400/80 bg-neutral-900 shadow-md hover:shadow-xl hover:border-amber-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
+            class="open-cert-card w-full aspect-[16/10] rounded-xl overflow-hidden border-2 border-amber-500/80 dark:border-amber-400/80 bg-neutral-900 shadow-md hover:shadow-xl hover:border-amber-400 transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
           >
             <img
               src="${cert.image}"
               alt="${cert.caption}"
               loading="eager"
-              decoding="sync"
+              decoding="async"
               class="w-full h-full object-cover"
             />
           </button>
@@ -964,30 +940,20 @@
     }
 
     const lightboxEl = document.getElementById('cert-lightbox');
-    const lightboxSlides = {};
-    lightboxEl.querySelectorAll('[data-lightbox-slide]').forEach(el => {
-      lightboxSlides[el.getAttribute('data-lightbox-slide')] = el;
-    });
-    let activeLightboxSlide = null;
+    const lightboxImg = document.getElementById('cert-lightbox-img');
 
     function openCertLightbox(id) {
-      const slide = lightboxSlides[id];
-      if (!slide) return;
-      if (activeLightboxSlide && activeLightboxSlide !== slide) {
-        activeLightboxSlide.classList.remove('is-active');
+      const cert = certificates2x2.find(c => c.id === id);
+      if (!cert) return;
+      if (lightboxImg.getAttribute('src') !== cert.image) {
+        lightboxImg.src = cert.image;
+        lightboxImg.alt = cert.caption;
       }
-      activeLightboxSlide = slide;
-      slide.classList.add('is-active');
       lightboxEl.classList.add('is-open');
     }
 
     function closeCertLightbox() {
-      if (!lightboxEl.classList.contains('is-open')) return;
       lightboxEl.classList.remove('is-open');
-      if (activeLightboxSlide) {
-        activeLightboxSlide.classList.remove('is-active');
-        activeLightboxSlide = null;
-      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -995,7 +961,6 @@
       renderProjects();
       renderSkills();
       renderCertificates2x2();
-      decodeAllCertificates();
       updateOutreachMessage();
 
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
@@ -1010,13 +975,6 @@
         if (btn) openProjectModal(btn.getAttribute('data-project-id'));
       });
 
-      document.getElementById('certificates-grid').addEventListener('pointerdown', e => {
-        const card = e.target.closest('.open-cert-card');
-        if (!card) return;
-        e.preventDefault();
-        openCertLightbox(card.getAttribute('data-cert-id'));
-      }, { passive: false });
-
       document.getElementById('certificates-grid').addEventListener('click', e => {
         const card = e.target.closest('.open-cert-card');
         if (card) openCertLightbox(card.getAttribute('data-cert-id'));
@@ -1027,8 +985,8 @@
         if (e.target.id === 'project-modal') closeProjectModal();
       });
 
-      lightboxEl.addEventListener('pointerdown', e => {
-        if (e.target.tagName !== 'IMG') closeCertLightbox();
+      lightboxEl.addEventListener('click', e => {
+        if (e.target === lightboxEl) closeCertLightbox();
       });
 
       document.addEventListener('keydown', e => {
