@@ -468,9 +468,9 @@
         </div>
       </div>
 
-      <!-- Portfolio Viewer Metrics -->
+      <!-- Portfolio Viewer & Resume Download Metrics -->
       <div class="mt-10 pt-6 border-t border-neutral-200 dark:border-neutral-800">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="flex items-center justify-between px-4 py-3 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
             <span class="text-xs font-medium text-neutral-600 dark:text-neutral-400">Total Portfolio Viewers</span>
             <span id="total-viewers-count" class="text-base font-semibold tabular-nums text-neutral-950 dark:text-white">0</span>
@@ -478,6 +478,10 @@
           <div class="flex items-center justify-between px-4 py-3 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
             <span class="text-xs font-medium text-neutral-600 dark:text-neutral-400">Viewers Viewed Today</span>
             <span id="today-viewers-count" class="text-base font-semibold tabular-nums text-neutral-950 dark:text-white">0</span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-3 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/50">
+            <span class="text-xs font-medium text-neutral-600 dark:text-neutral-400">Resume Downloaded</span>
+            <span id="resume-downloads-count" class="text-base font-semibold tabular-nums text-neutral-950 dark:text-white">0</span>
           </div>
         </div>
       </div>
@@ -750,6 +754,8 @@
       }
     ];
 
+    const RESUME_DOWNLOAD_STORAGE_KEY = 'portfolio_resume_downloads_v1';
+
     function renderCredentials() {
       const grid = document.getElementById('credentials-grid');
       grid.innerHTML = awardsAndCertifications.map(item => `
@@ -773,6 +779,30 @@
       const month = String(now.getMonth() + 1).padStart(2, '0');
       const day = String(now.getDate()).padStart(2, '0');
       return `${year}-${month}-${day}`;
+    }
+
+    function getResumeDownloadsCount() {
+      try {
+        const stored = parseInt(localStorage.getItem(RESUME_DOWNLOAD_STORAGE_KEY) || '0', 10);
+        return (!Number.isNaN(stored) && stored >= 0) ? stored : 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function renderResumeDownloadsCount(count) {
+      const el = document.getElementById('resume-downloads-count');
+      if (el) el.textContent = count.toLocaleString('en-IN');
+    }
+
+    function incrementResumeDownloadsCount() {
+      const nextCount = getResumeDownloadsCount() + 1;
+      try {
+        localStorage.setItem(RESUME_DOWNLOAD_STORAGE_KEY, String(nextCount));
+      } catch (e) {
+        // Ignore storage write errors
+      }
+      renderResumeDownloadsCount(nextCount);
     }
 
     function updatePortfolioViewerStats() {
@@ -813,6 +843,7 @@
       const todayEl = document.getElementById('today-viewers-count');
       if (totalEl) totalEl.textContent = totalViewers.toLocaleString('en-IN');
       if (todayEl) todayEl.textContent = dailyData.count.toLocaleString('en-IN');
+      renderResumeDownloadsCount(getResumeDownloadsCount());
     }
 
     function showToast(msg) {
@@ -853,6 +884,7 @@
 
     function triggerResumeDownload(e) {
       e.preventDefault();
+      incrementResumeDownloadsCount();
       const link = e.currentTarget;
       const href = link.getAttribute('href') || './Ganesh_Alamanda_Resume.pdf';
       const filename = link.getAttribute('download') || 'Ganesh_Alamanda_Resume.pdf';
@@ -870,16 +902,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast(`Downloading ${filename}`);
-        })
-        .catch(() => {
-          const a = document.createElement('a');
-          a.href = href;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast(`Downloading ${filename}`);
+          showToast(`Downloading ${filename}`); }) .catch(() => { const a = document.createElement('a'); a.href = href; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast(`Downloading ${filename}`);
         });
     }
 
@@ -887,11 +910,11 @@
       const name = document.getElementById('recruiter-name').value.trim() || 'there';
       const company = document.getElementById('recruiter-company').value.trim() || 'our team';
       const role = document.getElementById('target-role').value;
-      const msg = `Hi Ganesh,\n\nI’m ${name} from ${company}. We reviewed your experience across Python/Pandas ETL pipelines, AWS, MySQL, Databricks (PySpark), Delta Lake, Alteryx, and Power BI/Tableau/Looker Studio dashboards, and would love to discuss a ${role} opportunity with you. Are you available for a quick intro call this week?`;
+      const msg = `Hi Ganesh,\n\nI’m ${name} from${company}. We reviewed your experience across Python/Pandas ETL pipelines, AWS, MySQL, Databricks (PySpark), Delta Lake, Alteryx, and Power BI/Tableau/Looker Studio dashboards, and would love to discuss a ${role} opportunity with you. Are you available for a quick intro call this week?`;
       document.getElementById('outreach-preview').value = msg;
       const mailLink = document.getElementById('send-outreach-email');
       if (mailLink) {
-        const subject = encodeURIComponent(`${role} Opportunity — ${company}`);
+        const subject = encodeURIComponent(`${role} Opportunity —${company}`);
         const body = encodeURIComponent(msg);
         mailLink.href = `mailto:alamandaganesh2001@gmail.com?subject=${subject}&body=${body}`;
       }
@@ -903,161 +926,4 @@
         <article class="space-y-3">
           <div class="flex items-start gap-3.5">
             ${companyLogos[exp.logoKey] || ''}
-            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <div>
-                <h3 class="text-base font-semibold text-neutral-950 dark:text-white">${exp.role} — ${exp.company}</h3>
-                <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                  <span>${exp.location}</span>
-                  <span class="mx-1.5">•</span>
-                  <span class="text-neutral-700 dark:text-neutral-300">${exp.recognition}</span>
-                </div>
-              </div>
-              <span class="text-xs text-neutral-500 dark:text-neutral-400 shrink-0">${exp.period}</span>
-            </div>
-          </div>
-          <ul class="space-y-2 sm:pl-14">
-            ${exp.bullets.map(text => `
-              <li class="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                <span class="text-neutral-400 select-none">•</span>
-                <span>${text}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </article>
-      `).join('');
-    }
-
-    function renderProjects() {
-      const grid = document.getElementById('projects-grid');
-      grid.innerHTML = projects.map((p, index) => `
-        <article class="${index === projects.length - 1 ? 'pt-5 pb-0' : 'py-5'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-              <span>${p.domain}</span>
-              <span>•</span>
-              <span>${p.stack.join(', ')}</span>
-            </div>
-            <h3 class="text-base font-semibold text-neutral-950 dark:text-white">
-              ${p.title}
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">${p.summary}</p>
-          </div>
-          <div class="shrink-0">
-            <button type="button" data-project-id="${p.id}" class="open-project-btn px-3.5 py-2 rounded border border-neutral-300 dark:border-neutral-700 text-xs font-medium hover:bg-neutral-900 hover:text-white dark:hover:bg-neutral-100 dark:hover:text-neutral-950 transition-colors">
-              View Details
-            </button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function renderSkills() {
-      const grid = document.getElementById('skills-grid');
-      grid.innerHTML = skillGroups.map(g => `
-        <div class="p-4 rounded border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">${g.title}</h3>
-          <div class="flex flex-wrap gap-1.5">
-            ${g.items.map(item => {
-              const icon = skillIcons[item] || defaultSkillIcon;
-              return `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200">
-                  ${icon}
-                  <span>${item}</span>
-                </span>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openProjectModal(id) {
-      const p = projects.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('modal-badge').textContent = p.domain;
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-body').innerHTML = `
-        <p class="leading-relaxed">${p.summary}</p>
-        <div class="p-3.5 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
-          <div class="text-[11px] font-medium uppercase tracking-wider text-neutral-500 mb-1">Data Flow Architecture</div>
-          <div class="text-xs text-neutral-900 dark:text-neutral-100">${p.architecture}</div>
-        </div>
-        <div class="space-y-2">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Key Deliverables</h4>
-          <ul class="space-y-2">
-            ${p.highlights.map(h => `
-              <li class="flex items-start gap-2.5 leading-relaxed">
-                <span class="text-neutral-400 select-none">•</span>
-                <span>${h}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          ${p.stack.map(s => `<span class="px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-xs">${s}</span>`).join('')}
-        </div>
-      `;
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderExperience();
-      renderProjects();
-      renderSkills();
-      renderCredentials();
-      updateOutreachMessage();
-      updatePortfolioViewerStats();
-
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach(a => {
-        a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
-      });
-
-      document.getElementById('projects-grid').addEventListener('click', e => {
-        const btn = e.target.closest('.open-project-btn');
-        if (btn) openProjectModal(btn.getAttribute('data-project-id'));
-      });
-
-      document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
-      document.getElementById('project-modal').addEventListener('click', e => {
-        if (e.target.id === 'project-modal') closeProjectModal();
-      });
-
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          closeProjectModal();
-        }
-      });
-
-      document.querySelectorAll('.download-resume-btn').forEach(el => {
-        el.addEventListener('click', triggerResumeDownload);
-      });
-
-      document.getElementById('copy-email-hero').addEventListener('click', () => {
-        copyText('alamandaganesh2001@gmail.com', 'Email copied');
-      });
-      document.querySelectorAll('.copy-btn').forEach(btn => {
-        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), 'Copied'));
-      });
-
-      ['recruiter-name', 'recruiter-company', 'target-role'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateOutreachMessage);
-        document.getElementById(id).addEventListener('change', updateOutreachMessage);
-      });
-      document.getElementById('copy-outreach-btn').addEventListener('click', () => {
-        copyText(document.getElementById('outreach-preview').value, 'Outreach message copied!');
-      });
-    });
-  </script>
-</body>
-</html>
+            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline justify-
