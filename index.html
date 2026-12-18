@@ -511,6 +511,13 @@
     </div>
   </div>
 
+  <!-- GoatCounter tracker (records visits across all GitHub Pages visitors) -->
+  <script
+    data-goatcounter="https://alamandaganesh.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js"
+  ></script>
+
   <script>
     const companyLogos = {
       provigil: `
@@ -754,9 +761,10 @@
       }
     ];
 
-    // Shared namespace tied to your GitHub account for cross-visitor counts
-    const COUNTER_NAMESPACE = 'alamandaganesh2001-portfolio';
-    const COUNTER_API_BASE = 'https://api.counterapi.dev/v1';
+    // Replace with your GoatCounter subdomain (e.g. "alamandaganesh")
+    const GOATCOUNTER_SITE = 'alamandaganesh';
+    // Optional: set a CORS-enabled backend endpoint (e.g. Cloudflare Worker / Apps Script) for shared resume downloads
+    const RESUME_COUNTER_ENDPOINT = '';
 
     function renderCredentials() {
       const grid = document.getElementById('credentials-grid');
@@ -800,57 +808,100 @@
       }
     }
 
-    async function hitSharedCounter(counterName, fallbackKey) {
-      const cleanName = encodeURIComponent(counterName.replace(/[^a-zA-Z0-9_-]/g, '_'));
-      try {
-        const res = await fetch(`${COUNTER_API_BASE}/${encodeURIComponent(COUNTER_NAMESPACE)}/${cleanName}/up`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('Counter response not ok');
-        const data = await res.json();
-        const count = typeof data.count === 'number'
-          ? data.count
-          : (typeof data.value === 'number' ? data.value : null);
-        if (count !== null && count >= 0) {
-          writeFallbackCounter(fallbackKey, count);
-          return count;
-        }
-        throw new Error('Invalid count payload');
-      } catch (e) {
-        const nextVal = readFallbackCounter(fallbackKey) + 1;
-        writeFallbackCounter(fallbackKey, nextVal);
-        return nextVal;
-      }
-    }
-
     function setMetricText(id, value) {
       const el = document.getElementById(id);
       if (el) el.textContent = Number(value || 0).toLocaleString('en-IN');
     }
 
-    async function initSharedPortfolioMetrics() {
-      const todayKey = getLocalDateKey();
-      const totalFallbackKey = 'gh_portfolio_total_viewers_v1';
-      const todayFallbackKey = `gh_portfolio_today_viewers_${todayKey}`;
-      const downloadsFallbackKey = 'gh_portfolio_resume_downloads_v1';
-
-      setMetricText('total-viewers-count', readFallbackCounter(totalFallbackKey));
-      setMetricText('today-viewers-count', readFallbackCounter(todayFallbackKey));
-      setMetricText('resume-downloads-count', readFallbackCounter(downloadsFallbackKey));
-
-      const [totalViewers, todayViewers] = await Promise.all([
-        hitSharedCounter('total_viewers', totalFallbackKey),
-        hitSharedCounter(`viewers_${todayKey}`, todayFallbackKey)
-      ]);
-
-      setMetricText('total-viewers-count', totalViewers);
-      setMetricText('today-viewers-count', todayViewers);
+    function parseNumericCount(raw) {
+      if (typeof raw === 'number' && Number.isFinite(raw)) return Math.max(0, Math.round(raw));
+      if (typeof raw === 'string') {
+        const cleaned = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+        if (!Number.isNaN(cleaned)) return cleaned;
+      }
+      return null;
     }
 
-    async function recordSharedResumeDownload() {
-      const downloadsFallbackKey = 'gh_portfolio_resume_downloads_v1';
-      const updatedCount = await hitSharedCounter('resume_downloads', downloadsFallbackKey);
-      setMetricText('resume-downloads-count', updatedCount);
+    async function fetchAllTimeGoatCounterViewers() {
+      const totalFallbackKey = 'gh_all_time_viewers_fallback_v1';
+      try {
+        const res = await fetch(`https://${encodeURIComponent(GOATCOUNTER_SITE)}.goatcounter.com/counter/TOTAL.json`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('GoatCounter total endpoint unavailable');
+        const data = await res.json();
+        const total = parseNumericCount(data.count ?? data.count_unique ?? data.total);
+        if (total !== null) {
+          writeFallbackCounter(totalFallbackKey, total);
+          return total;
+        }
+        throw new Error('Unexpected payload');
+      } catch (e) {
+        return readFallbackCounter(totalFallbackKey);
+      }
+    }
+
+    async function initPortfolioMetrics() {
+      const todayKey = getLocalDateKey();
+      const todayFallbackKey = `gh_today_viewers_${todayKey}`;
+      const downloadsFallbackKey = 'gh_resume_downloads_v1';
+
+      const nextToday = readFallbackCounter(todayFallbackKey) + 1;
+      writeFallbackCounter(todayFallbackKey, nextToday);
+      setMetricText('today-viewers-count', nextToday);
+
+      const cachedTotal = readFallbackCounter('gh_all_time_viewers_fallback_v1');
+      setMetricText('total-viewers-count', Math.max(cachedTotal, 1));
+
+      const allTimeTotal = await fetchAllTimeGoatCounterViewers();
+      if (allTimeTotal > 0) {
+        setMetricText('total-viewers-count', allTimeTotal);
+      }
+
+      if (RESUME_COUNTER_ENDPOINT) {
+        try {
+          const res = await fetch(RESUME_COUNTER_ENDPOINT, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            const count = parseNumericCount(data.count ?? data.downloads ?? data.value);
+            if (count !== null) {
+              writeFallbackCounter(downloadsFallbackKey, count);
+              setMetricText('resume-downloads-count', count);
+              return;
+            }
+          }
+        } catch (e) {
+          // Fall back to local value
+        }
+      }
+      setMetricText('resume-downloads-count', readFallbackCounter(downloadsFallbackKey));
+    }
+
+    async function recordResumeDownload() {
+      const downloadsFallbackKey = 'gh_resume_downloads_v1';
+      if (RESUME_COUNTER_ENDPOINT) {
+        try {
+          const res = await fetch(RESUME_COUNTER_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: 'resume_download' })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const count = parseNumericCount(data.count ?? data.downloads ?? data.value);
+            if (count !== null) {
+              writeFallbackCounter(downloadsFallbackKey, count);
+              setMetricText('resume-downloads-count', count);
+              return;
+            }
+          }
+        } catch (e) {
+          // Fall back to local increment
+        }
+      }
+      const nextCount = readFallbackCounter(downloadsFallbackKey) + 1;
+      writeFallbackCounter(downloadsFallbackKey, nextCount);
+      setMetricText('resume-downloads-count', nextCount);
     }
 
     function showToast(msg) {
@@ -891,7 +942,7 @@
 
     function triggerResumeDownload(e) {
       e.preventDefault();
-      recordSharedResumeDownload();
+      recordResumeDownload();
       const link = e.currentTarget;
       const href = link.getAttribute('href') || './Ganesh_Alamanda_Resume.pdf';
       const filename = link.getAttribute('download') || 'Ganesh_Alamanda_Resume.pdf';
@@ -1053,7 +1104,7 @@
       renderSkills();
       renderCredentials();
       updateOutreachMessage();
-      initSharedPortfolioMetrics();
+      initPortfolioMetrics();
 
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
         document.getElementById('mobile-menu').classList.toggle('hidden');
