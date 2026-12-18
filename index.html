@@ -761,10 +761,8 @@
       }
     ];
 
-    // Replace with your GoatCounter subdomain (e.g. "alamandaganesh")
     const GOATCOUNTER_SITE = 'alamandaganesh';
-    // Optional: set a CORS-enabled backend endpoint (e.g. Cloudflare Worker / Apps Script) for shared resume downloads
-    const RESUME_COUNTER_ENDPOINT = '';
+    const RESUME_COUNTER_ENDPOINT = ''; // Optional shared backend URL
 
     function renderCredentials() {
       const grid = document.getElementById('credentials-grid');
@@ -785,27 +783,25 @@
 
     function getLocalDateKey() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function readFallbackCounter(key) {
+    function readInt(key) {
       try {
-        const val = parseInt(localStorage.getItem(key) || '0', 10);
-        return (!Number.isNaN(val) && val >= 0) ? val : 0;
-      } catch (e) {
+        const n = parseInt(localStorage.getItem(key) || '0', 10);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+      } catch {
         return 0;
       }
     }
 
-    function writeFallbackCounter(key, val) {
+    function writeInt(key, val) {
       try {
-        localStorage.setItem(key, String(val));
-      } catch (e) {
-        // Ignore storage errors
-      }
+        localStorage.setItem(key, String(Math.max(0, Math.floor(val))));
+      } catch {}
     }
 
     function setMetricText(id, value) {
@@ -813,49 +809,57 @@
       if (el) el.textContent = Number(value || 0).toLocaleString('en-IN');
     }
 
-    function parseNumericCount(raw) {
-      if (typeof raw === 'number' && Number.isFinite(raw)) return Math.max(0, Math.round(raw));
-      if (typeof raw === 'string') {
-        const cleaned = parseInt(raw.replace(/[^0-9]/g, ''), 10);
-        if (!Number.isNaN(cleaned)) return cleaned;
-      }
-      return null;
-    }
-
-    async function fetchAllTimeGoatCounterViewers() {
-      const totalFallbackKey = 'gh_all_time_viewers_fallback_v1';
+    async function fetchGoatCounterTotal() {
+      if (!GOATCOUNTER_SITE) return null;
       try {
-        const res = await fetch(`https://${encodeURIComponent(GOATCOUNTER_SITE)}.goatcounter.com/counter/TOTAL.json`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('GoatCounter total endpoint unavailable');
+        const res = await fetch(
+          `https://${encodeURIComponent(GOATCOUNTER_SITE)}.goatcounter.com/counter/TOTAL.json`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok) return null;
         const data = await res.json();
-        const total = parseNumericCount(data.count ?? data.count_unique ?? data.total);
-        if (total !== null) {
-          writeFallbackCounter(totalFallbackKey, total);
-          return total;
-        }
-        throw new Error('Unexpected payload');
-      } catch (e) {
-        return readFallbackCounter(totalFallbackKey);
+        const raw = data.count ?? data.count_unique ?? data.total;
+        const parsed = typeof raw === 'number'
+          ? raw
+          : parseInt(String(raw || '').replace(/[^0-9]/g, ''), 10);
+        return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+      } catch {
+        return null;
       }
     }
 
     async function initPortfolioMetrics() {
       const todayKey = getLocalDateKey();
-      const todayFallbackKey = `gh_today_viewers_${todayKey}`;
-      const downloadsFallbackKey = 'gh_resume_downloads_v1';
+      const todayKeyStorage = `gh_today_viewers_${todayKey}`;
+      const totalBaseKey = 'gh_total_viewers_base_v1';
+      const lastDayKey = 'gh_last_viewer_day_v1';
+      const downloadsKey = 'gh_resume_downloads_v1';
 
-      const nextToday = readFallbackCounter(todayFallbackKey) + 1;
-      writeFallbackCounter(todayFallbackKey, nextToday);
+      let lastDay = '';
+      try { lastDay = localStorage.getItem(lastDayKey) || ''; } catch {}
+
+      let totalBase = readInt(totalBaseKey);
+      const prevToday = readInt(todayKeyStorage);
+
+      if (lastDay && lastDay !== todayKey) {
+        const prevDayKey = `gh_today_viewers_${lastDay}`;
+        totalBase += readInt(prevDayKey);
+      }
+      try { localStorage.setItem(lastDayKey, todayKey); } catch {}
+
+      const nextToday = prevToday + 1;
+      writeInt(todayKeyStorage, nextToday);
+
+      const localAllTime = Math.max(totalBase + nextToday, prevToday > 0 ? totalBase + nextToday : 1);
+      writeInt(totalBaseKey, totalBase);
+
       setMetricText('today-viewers-count', nextToday);
+      setMetricText('total-viewers-count', localAllTime);
+      setMetricText('resume-downloads-count', readInt(downloadsKey));
 
-      const cachedTotal = readFallbackCounter('gh_all_time_viewers_fallback_v1');
-      setMetricText('total-viewers-count', Math.max(cachedTotal, 1));
-
-      const allTimeTotal = await fetchAllTimeGoatCounterViewers();
-      if (allTimeTotal > 0) {
-        setMetricText('total-viewers-count', allTimeTotal);
+      const gcTotal = await fetchGoatCounterTotal();
+      if (gcTotal !== null && gcTotal > 0) {
+        setMetricText('total-viewers-count', Math.max(gcTotal, localAllTime));
       }
 
       if (RESUME_COUNTER_ENDPOINT) {
@@ -863,22 +867,18 @@
           const res = await fetch(RESUME_COUNTER_ENDPOINT, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            const count = parseNumericCount(data.count ?? data.downloads ?? data.value);
-            if (count !== null) {
-              writeFallbackCounter(downloadsFallbackKey, count);
+            const count = Number(data.count ?? data.downloads ?? data.value);
+            if (Number.isFinite(count) && count >= 0) {
+              writeInt(downloadsKey, count);
               setMetricText('resume-downloads-count', count);
-              return;
             }
           }
-        } catch (e) {
-          // Fall back to local value
-        }
+        } catch {}
       }
-      setMetricText('resume-downloads-count', readFallbackCounter(downloadsFallbackKey));
     }
 
     async function recordResumeDownload() {
-      const downloadsFallbackKey = 'gh_resume_downloads_v1';
+      const downloadsKey = 'gh_resume_downloads_v1';
       if (RESUME_COUNTER_ENDPOINT) {
         try {
           const res = await fetch(RESUME_COUNTER_ENDPOINT, {
@@ -888,20 +888,18 @@
           });
           if (res.ok) {
             const data = await res.json();
-            const count = parseNumericCount(data.count ?? data.downloads ?? data.value);
-            if (count !== null) {
-              writeFallbackCounter(downloadsFallbackKey, count);
+            const count = Number(data.count ?? data.downloads ?? data.value);
+            if (Number.isFinite(count) && count >= 0) {
+              writeInt(downloadsKey, count);
               setMetricText('resume-downloads-count', count);
               return;
             }
           }
-        } catch (e) {
-          // Fall back to local increment
-        }
+        } catch {}
       }
-      const nextCount = readFallbackCounter(downloadsFallbackKey) + 1;
-      writeFallbackCounter(downloadsFallbackKey, nextCount);
-      setMetricText('resume-downloads-count', nextCount);
+      const next = readInt(downloadsKey) + 1;
+      writeInt(downloadsKey, next);
+      setMetricText('resume-downloads-count', next);
     }
 
     function showToast(msg) {
@@ -934,7 +932,7 @@
       try {
         document.execCommand('copy');
         showToast(label);
-      } catch (e) {
+      } catch {
         showToast('Copy unavailable');
       }
       document.body.removeChild(ta);
